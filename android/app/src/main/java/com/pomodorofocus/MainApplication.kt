@@ -1,4 +1,4 @@
-package com.watertracker
+package com.pomodorofocus
 
 import android.app.Application
 import com.facebook.react.PackageList
