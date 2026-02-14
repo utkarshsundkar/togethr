@@ -11,6 +11,14 @@ interface CustomTabBarProps {
 }
 
 const CustomTabBar = ({ state, descriptors, navigation }: CustomTabBarProps) => {
+    // Check if the current route should hide the tab bar
+    const currentRoute = state.routes[state.index];
+    const { options } = descriptors[currentRoute.key];
+
+    if (options.tabBarStyle?.display === 'none') {
+        return null;
+    }
+
     return (
         <View style={styles.container}>
             <View style={styles.tabBar}>
@@ -33,10 +41,10 @@ const CustomTabBar = ({ state, descriptors, navigation }: CustomTabBarProps) => 
                         };
 
                         let iconName = '';
-                        if (route.name === 'Focus') {
+                        if (route.name === 'Home') {
+                            iconName = isFocused ? 'home' : 'home-outline';
+                        } else if (route.name === 'Focus') {
                             iconName = isFocused ? 'timer' : 'timer-outline';
-                        } else if (route.name === 'Stats') {
-                            iconName = isFocused ? 'bar-chart' : 'bar-chart-outline';
                         }
 
                         return (
